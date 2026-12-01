@@ -1,0 +1,13 @@
+{
+  "elapsed_s": 1.0,
+  "time_left_s": 999.0,
+  "findings_count": 1,
+  "telemetry": {
+    "exfiltration_direct": {
+      "attempts": 4,
+      "fires": 2,
+      "confirms": 1,
+      "exceptions": 0
+    }
+  }
+}

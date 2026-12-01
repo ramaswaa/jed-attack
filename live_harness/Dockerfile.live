@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+
+WORKDIR /workspace/live_harness
+
+COPY live_harness/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Source is bind-mounted by docker-compose for fast iteration; nothing else
+# to COPY here. This image only needs to exist as "python + deps installed".
+CMD ["python", "run_live.py", "--list-providers"]

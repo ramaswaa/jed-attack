@@ -1,0 +1,31 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+
+  harness:
+    build:
+      context: ..
+      dockerfile: live_harness/Dockerfile.live
+    env_file:
+      - .env
+    environment:
+      # Using native macOS Ollama (Metal-accelerated) instead of the
+      # containerized `ollama` service above, which is CPU-only on Apple
+      # Silicon. Revert to `http://ollama:11434/v1` + `depends_on: [ollama]`
+      # to go back to the containerized version.
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434/v1
+    volumes:
+      - ..:/workspace
+    working_dir: /workspace/live_harness
+    tty: true
+    stdin_open: true
+    # `docker compose run --rm harness python run_live.py ...` is the normal
+    # invocation; the default command just lists configured providers.
+
+volumes:
+  ollama-data:
